@@ -6,10 +6,29 @@ return(
 )
 }
 
-const Content = (props) => {
+const Part = (props) =>{
+  return(
+    <>
+    <p> {props.name} {props.count}</p>
+    </>
+  )
+}
+
+const Content = () => {
+  const part1 = 'Fundamentals of React'
+  const exercises1 = 10
+  const part2 = 'Using props to pass data'
+  const exercises2 = 7
+  const part3 = 'State of a component'
+  const exercises3 = 14
 return(
   <>
-  <p>{props.name} {props.count} </p>
+  < Part name = {part1} count = {exercises1}/>
+  < Part name = {part2} count = {exercises2}/>
+  < Part name = {part3} count = {exercises3}/>
+
+
+
   </>
 )
 }
@@ -39,9 +58,7 @@ const App = () => {
     <div>
       <Header course = {course} />
 
-      <Content name = {part1} count = {exercises1} />
-      <Content name = {part2} count = {exercises2} />
-      <Content name = {part3} count = {exercises3} />
+      <Content />
 
       <Total total = {exercises1 + exercises2 + exercises3}/>
 
